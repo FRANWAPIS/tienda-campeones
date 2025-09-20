@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras</title>
+  <link rel="stylesheet" href="css/carrito.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz@0,9..40;1,9..40&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <h1>Mi carrito de compras</h1>
+  </header>
+
+  <main class="carrito-container">
+    <!-- Lista de productos -->
+    <section id="lista-productos" class="productos"></section>
+
+    <!-- Resumen carrito -->
+    <aside class="resumen">
+      <h2>TOTAL: $ <span id="total">0</span></h2>
+
+      <div class="cupon">
+        <input type="text" id="cupon" placeholder="Ingrese el cupón de descuento">
+        <button id="aplicar-cupon">Aplicar</button>
+      </div>
+
+      <button class="btn-pagar">PAGAR</button>
+    </aside>
+  </main>
+
+  <script src="js/carrito.js"></script>
+</body>
+</html>

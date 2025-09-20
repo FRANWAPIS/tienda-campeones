@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - Tienda Campeones</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz@0,9..40;1,9..40&display=swap" rel="stylesheet">
+</head>
+<body>
+ <!-- Barra de navegación -->
+  <header>
+    <nav>
+      <div class="logo">🏆 Tienda Campeones</div>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="carrito">
+          <a href="carrito.html">🛒 Carrito</a>
+        </div>
+        <div class="auth-buttons">
+          <button onclick="window.location.href='login.html'">Iniciar Sesión</button>
+          <button onclick="window.location.href='registro.html'">Registrar Usuario</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+
+
+  <section class="login-container">
+    <!-- Logo y nombre de la tienda -->
+    <div class="logo-login">
+      <img src="img/logo.png" alt="Logo Tienda Campeones">
+      <h2>Tienda Campeones</h2>
+    </div>
+
+    <!-- Formulario de inicio de sesión -->
+    <form id="formLogin" class="form-login" action="index.html">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" maxlength="50" required>
+
+      <label for="correo">Correo</label>
+      <input type="email" id="correo" name="correo" maxlength="100" required>
+
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <p class="registro-link">
+      ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+    </p>
+  </section>
+
+   <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Tienda Campeones - Todos los derechos reservados</p>
+    <div class="suscripcion">
+      <label for="emailSuscripcion">📧 Suscríbete con tu Gmail:</label>
+      <input type="email" id="emailSuscripcion" placeholder="ejemplo@gmail.com" required>
+      <button onclick="suscribirse()">Suscribirse</button>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("formLogin").addEventListener("submit", function(event) {
+      event.preventDefault(); // evita el envío hasta validar
+
+      const correo = document.getElementById("correo").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Validar correo
+      const dominiosPermitidos = ["@duoc.cl", "@profesor.duoc.cl", "@gmail.com"];
+      let correoValido = false;
+      for (let dominio of dominiosPermitidos) {
+        if (correo.endsWith(dominio)) {
+          correoValido = true;
+          break;
+        }
+      }
+
+      if (correo === "") {
+        alert("El correo es obligatorio.");
+        return;
+      } else if (correo.length > 100) {
+        alert("El correo no puede superar los 100 caracteres.");
+        return;
+      } else if (!correoValido) {
+        alert("Solo se permiten correos con @duoc.cl, @profesor.duoc.cl o @gmail.com");
+        return;
+      }
+
+      // Validar contraseña
+      if (password === "") {
+        alert("La contraseña es obligatoria.");
+        return;
+      } else if (password.length < 4 || password.length > 10) {
+        alert("La contraseña debe tener entre 4 y 10 caracteres.");
+        return;
+      }
+
+      // Si todo es válido
+      alert("Inicio de sesión exitoso ✅");
+
+      this.submit(); // ahora sí envía el formulario
+    });
+  </script>
+</body>
+</html>

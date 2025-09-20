@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Administrador</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Menú lateral -->
+  <div class="menu-admin">
+    <div class="menu-arriba">
+      <div>👤 Perfil</div>
+      <div>🔍 Buscar</div>
+      <div>❓ Ayuda</div>
+      <div>🔔 Notificación</div>
+    </div>
+
+    <ul class="menu-principal">
+      <li onclick="mostrarSeccion('dashboard')">Dashboard</li>
+      <li onclick="mostrarSeccion('empresa')">Empresa</li>
+      <li onclick="mostrarSeccion('ordenes')">Órdenes</li>
+      <li onclick="mostrarSeccion('inventario')">Inventario</li>
+      <li onclick="mostrarSeccion('usuarios')">Usuarios</li>
+      <li onclick="mostrarSeccion('reportes')">Reportes</li>
+      <li onclick="mostrarSeccion('empleados')">Empleados</li>
+      <li onclick="mostrarSeccion('clientes')">Clientes</li>
+    </ul>
+
+    <ul class="menu-abajo">
+      <li>⚙️ Configuración</li>
+    </ul>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="contenido-admin">
+    <!-- Dashboard -->
+    <div id="dashboard" class="seccion">
+      <h1>Hola Administrador</h1>
+      <p>Bienvenido al panel de control.</p>
+    </div>
+
+    <!-- Órdenes -->
+    <div id="ordenes" class="seccion" style="display:none;">
+      <h1>Órdenes</h1>
+      <h2>Pedidos de ventas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Orden #</th>
+            <th>Cliente</th>
+            <th>Estado</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2025-09-15</td>
+            <td>SO0907</td>
+            <td>Juan Pérez</td>
+            <td>Procesando</td>
+            <td>$150.000</td>
+          </tr>
+          <tr>
+            <td>2025-09-14</td>
+            <td>SO6839</td>
+            <td>Ana Torres</td>
+            <td>Completado</td>
+            <td>$200.000</td>
+          </tr>
+          <tr>
+            <td>2025-09-13</td>
+            <td>SO4578</td>
+            <td>Carlos López</td>
+            <td>Pendiente</td>
+            <td>$120.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Inventario (Nuevo Producto) -->
+    <div id="inventario" class="seccion" style="display:none;">
+      <h1>Nuevo Producto</h1>
+
+      <div class="formulario">
+        <h2>Registro de Producto</h2>
+        <form id="formProducto">
+          <label>Código Producto:</label>
+          <input type="text" name="codigo" placeholder="Ej: PROD001" minlength="3" required>
+
+          <label>Nombre:</label>
+          <input type="text" name="nombre" placeholder="Ingrese nombre del producto" maxlength="100" required>
+
+          <label>Descripción (opcional):</label>
+          <textarea name="descripcion" placeholder="Ingrese descripción" maxlength="500"></textarea>
+
+          <label>Precio:</label>
+          <input type="number" name="precio" placeholder="Ej: 19990" step="0.01" min="0" required>
+
+          <label>Stock:</label>
+          <input type="number" name="stock" placeholder="Ej: 100" min="0" step="1" required>
+
+          <label>Stock Crítico (opcional):</label>
+          <input type="number" name="stockCritico" placeholder="Ej: 5" min="0" step="1">
+
+          <label>Categoría:</label>
+          <select name="categoria" required>
+            <option value="">Seleccione</option>
+            <option value="deportes">Deportes</option>
+            <option value="ropa">Ropa</option>
+            <option value="calzado">Calzado</option>
+            <option value="accesorios">Accesorios</option>
+          </select>
+
+          <label>Imagen (opcional):</label>
+          <input type="file" name="imagen" accept="image/*">
+
+          <button type="submit" class="btn-registrar">Guardar Producto</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Usuarios (Nuevo Usuario) -->
+    <div id="usuarios" class="seccion" style="display:none;">
+      <h1>Nuevo Usuario</h1>
+
+      <div class="formulario">
+        <h2>Registro de Usuario</h2>
+        <form id="formUsuario">
+          <label>RUN:</label>
+          <input type="text" name="run" placeholder="Ej: 19011022K" minlength="7" maxlength="9" required>
+
+          <label>Nombre:</label>
+          <input type="text" name="nombre" maxlength="50" required>
+
+          <label>Apellidos:</label>
+          <input type="text" name="apellidos" maxlength="100" required>
+
+          <label>Correo:</label>
+          <input type="email" name="correo" maxlength="100" required placeholder="Ej: usuario@duoc.cl">
+
+          <label>Fecha de Nacimiento (opcional):</label>
+          <input type="date" name="fechaNacimiento">
+
+          <label>Tipo de Usuario:</label>
+          <select name="tipoUsuario" required>
+            <option value="">Seleccione</option>
+            <option value="admin">Administrador</option>
+            <option value="cliente">Cliente</option>
+            <option value="vendedor">Vendedor</option>
+          </select>
+
+          <div class="fila">
+            <div>
+              <label>Región:</label>
+              <select id="region" required></select>
+            </div>
+            <div>
+              <label>Comuna:</label>
+              <select id="comuna" required></select>
+            </div>
+          </div>
+
+          <label>Dirección:</label>
+          <input type="text" name="direccion" maxlength="300" required>
+
+          <button type="submit" class="btn-registrar">Registrar Usuario</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mostrar secciones al hacer clic en el menú
+    function mostrarSeccion(id) {
+      document.querySelectorAll(".seccion").forEach(sec => sec.style.display = "none");
+      document.getElementById(id).style.display = "block";
+    }
+
+    // Arreglo de regiones y comunas
+    const regiones = {
+      "Región Metropolitana": ["Santiago", "Puente Alto", "Maipú"],
+      "Valparaíso": ["Valparaíso", "Viña del Mar", "Quilpué"],
+      "Biobío": ["Concepción", "Talcahuano", "Los Ángeles"],
+      "Araucanía": ["Temuco", "Villarrica", "Angol"],
+      "Los Lagos": ["Puerto Montt", "Osorno", "Castro"]
+    };
+
+    const regionSelect = document.getElementById("region");
+    const comunaSelect = document.getElementById("comuna");
+
+    // Cargar regiones
+    Object.keys(regiones).forEach(region => {
+      const opt = document.createElement("option");
+      opt.value = region;
+      opt.textContent = region;
+      regionSelect.appendChild(opt);
+    });
+
+    // Cambiar comunas al seleccionar región
+    regionSelect.addEventListener("change", function() {
+      comunaSelect.innerHTML = "<option value=''>Seleccione</option>";
+      if (regiones[this.value]) {
+        regiones[this.value].forEach(comuna => {
+          const opt = document.createElement("option");
+          opt.value = comuna;
+          opt.textContent = comuna;
+          comunaSelect.appendChild(opt);
+        });
+      }
+    });
+
+    // Validar correo
+    function validarCorreo(correo) {
+      const regex = /^[\w.-]+@(duoc\.cl|profesor\.duoc\.cl|gmail\.com)$/;
+      return regex.test(correo);
+    }
+
+    // Validar RUN (mínimo 7, máximo 9, sin puntos ni guion)
+    function validarRun(run) {
+      const regex = /^[0-9]{7,8}[0-9Kk]{1}$/;
+      return regex.test(run);
+    }
+
+    // Validación de formulario Usuario
+    document.getElementById("formUsuario").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const run = this.run.value.trim();
+      const correo = this.correo.value.trim();
+
+      if (!validarRun(run)) {
+        alert("❌ RUN inválido. Ejemplo correcto: 19011022K");
+        return;
+      }
+
+      if (!validarCorreo(correo)) {
+        alert("❌ El correo debe ser @duoc.cl, @profesor.duoc.cl o @gmail.com");
+        return;
+      }
+
+      alert("✅ Usuario registrado correctamente");
+      this.reset();
+    });
+
+    // Validación formulario Producto
+    document.getElementById("formProducto").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("✅ Producto registrado correctamente");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+

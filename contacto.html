@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Tienda Campeones</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz@0,9..40;1,9..40&display=swap" rel="stylesheet">
+</head>
+<body>
+  <section class="contacto-container">
+    <!-- Logo + nombre empresa -->
+    <div class="contacto-header">
+      <img src="img/logo.png" alt="Logo Tienda Campeones" class="contacto-logo">
+      <h2>Tienda Campeones</h2>
+      <p>Contáctanos para dudas, sugerencias o consultas.</p>
+    </div>
+
+    <!-- Formulario de contacto -->
+    <form id="formContacto" class="contacto-form">
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre completo" maxlength="100" required>
+
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" name="correo" placeholder="Ingrese su correo" maxlength="100" required>
+
+      <label for="mensaje">Contenido del mensaje</label>
+      <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escriba su mensaje aquí..." maxlength="500" required></textarea>
+
+      <button type="submit" class="btn-enviar">Enviar mensaje</button>
+    </form>
+  </section>
+
+  <script>
+    document.getElementById("formContacto").addEventListener("submit", function(event) {
+      event.preventDefault(); // evita enviar hasta validar
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      const mensaje = document.getElementById("mensaje").value.trim();
+
+      // Validar nombre
+      if (nombre === "") {
+        alert("El nombre es obligatorio.");
+        return;
+      } else if (nombre.length > 100) {
+        alert("El nombre no puede superar los 100 caracteres.");
+        return;
+      }
+
+      // Validar correo
+      const dominiosPermitidos = ["@duoc.cl", "@profesor.duoc.cl", "@gmail.com"];
+      let correoValido = false;
+      for (let dominio of dominiosPermitidos) {
+        if (correo.endsWith(dominio)) {
+          correoValido = true;
+          break;
+        }
+      }
+
+      if (correo === "") {
+        alert("El correo es obligatorio.");
+        return;
+      } else if (correo.length > 100) {
+        alert("El correo no puede superar los 100 caracteres.");
+        return;
+      } else if (!correoValido) {
+        alert("Solo se permiten correos con @duoc.cl, @profesor.duoc.cl o @gmail.com");
+        return;
+      }
+
+      // Validar mensaje
+      if (mensaje === "") {
+        alert("El mensaje es obligatorio.");
+        return;
+      } else if (mensaje.length > 500) {
+        alert("El mensaje no puede superar los 500 caracteres.");
+        return;
+      }
+
+      // Si todo es válido
+      alert("Mensaje enviado correctamente ✅");
+      this.submit(); // ahora sí envía el formulario
+    });
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Producto - Tienda Campeones</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz@0,9..40;1,9..40&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">🏆 Tienda Campeones</div>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="carrito">
+        <a href="carrito.html">🛒 Carrito</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="detalle-producto">
+      <!-- Imagen principal + miniaturas -->
+      <div class="detalle-img">
+        <img id="imgPrincipal" src="img/zapatillas1.jpg" alt="Zapatillas deportivas">
+
+        <div class="miniaturas">
+          <img src="img/zapatillas1.jpg" alt="Vista frontal" onclick="cambiarImagen(this)">
+          <img src="img/zapatillas2.jpg" alt="Vista lateral" onclick="cambiarImagen(this)">
+          <img src="img/zapatillas3.jpg" alt="Vista trasera" onclick="cambiarImagen(this)">
+        </div>
+      </div>
+
+      <!-- Información del producto -->
+      <div class="detalle-info">
+        <h2>Zapatillas Deportivas</h2>
+        <p class="precio">$45.000</p>
+        <p>
+          Zapatillas deportivas de alta calidad, perfectas para running y entrenamientos.
+          Material resistente, suela antideslizante y diseño moderno.
+        </p>
+        <button class="btn-carrito" 
+                onclick="agregarAlCarrito('Zapatillas Deportivas', 45000, 'img/zapatillas1.jpg')">
+          Añadir al carrito
+        </button>
+      </div>
+    </section>
+
+    <!-- Productos relacionados -->
+    <section class="productos-relacionados">
+      <h3>También te pueden interesar</h3>
+      <div class="lista-productos">
+        <div class="producto">
+          <img src="img/camiseta.jpg" alt="Camiseta deportiva">
+          <h4>Camiseta Oficial</h4>
+          <p>$25.000</p>
+          <button onclick="agregarAlCarrito('Camiseta Oficial', 25000, 'img/camiseta.jpg')">Añadir</button>
+        </div>
+        <div class="producto">
+          <img src="img/balon.jpg" alt="Balón de fútbol">
+          <h4>Balón de Fútbol</h4>
+          <p>$15.000</p>
+          <button onclick="agregarAlCarrito('Balón de Fútbol', 15000, 'img/balon.jpg')">Añadir</button>
+        </div>
+        <div class="producto">
+          <img src="img/zapatillas.jpg" alt="Zapatillas running">
+          <h4>Zapatillas Running</h4>
+          <p>$55.000</p>
+          <button onclick="agregarAlCarrito('Zapatillas Running', 55000, 'img/zapatillas.jpg')">Añadir</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Tienda Campeones - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // Cambiar la imagen principal al hacer clic en miniaturas
+    function cambiarImagen(elemento) {
+      document.getElementById("imgPrincipal").src = elemento.src;
+    }
+
+    // Guardar en el carrito con localStorage
+    function agregarAlCarrito(nombre, precio, imagen) {
+      let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      carrito.push({ nombre, precio, imagen });
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      alert(nombre + " fue añadido al carrito 🛒");
+    }
+  </script>
+</body>
+</html>

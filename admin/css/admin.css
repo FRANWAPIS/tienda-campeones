@@ -1,0 +1,152 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Menú lateral */
+.menu-admin {
+  width: 220px;
+  background-color: #2c3e50;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+/* Sección de arriba: Perfil, Buscar, Ayuda, Notificación */
+.menu-arriba {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding: 0 20px;
+}
+
+.menu-arriba div {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Menú principal */
+.menu-principal {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-principal li {
+  padding: 15px 20px;
+  cursor: pointer;
+}
+
+.menu-principal li:hover {
+  background-color: #34495e;
+}
+
+/* Menú abajo (Configuración) */
+.menu-abajo {
+  list-style: none;
+  padding: 0;
+  margin-top: auto;
+}
+
+.menu-abajo li {
+  padding: 15px 20px;
+  cursor: pointer;
+  background-color: #1a252f;
+}
+
+/* Contenido principal */
+.contenido-admin {
+  flex: 1;
+  padding: 40px;
+  background-color: #ecf0f1;
+}
+
+/* Botón nuevo usuario */
+.btn-nuevo {
+  background-color: #27ae60;
+  color: white;
+  padding: 10px 15px;
+  margin: 15px 0;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-nuevo:hover {
+  background-color: #2ecc71;
+}
+
+/* Tabla de pedidos */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #34495e;
+  color: white;
+}
+
+/* Formulario nuevo usuario */
+.formulario {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+}
+
+.formulario h2 {
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.formulario form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formulario label {
+  font-weight: bold;
+}
+
+.formulario input, 
+.formulario select {
+  padding: 8px;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  width: 100%;
+}
+
+.fila {
+  display: flex;
+  gap: 20px;
+}
+
+.btn-registrar {
+  background-color: #27ae60;
+  color: white;
+  padding: 10px;
+  border: none;
+  margin-top: 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-registrar:hover {
+  background-color: #2ecc71;
+}

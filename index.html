@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Campeones</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+</head>
+
+
+<!-- FONDO agregado -->
+<body background="img/fondo.jpg">
+
+    
+  <!-- Barra de navegación -->
+  <header>
+    <nav>
+      <div class="logo">🏆 Tienda Campeones</div>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="carrito">
+          <a href="carrito.html">🛒 Carrito</a>
+        </div>
+        <div class="auth-buttons">
+          <button onclick="window.location.href='login.html'">Iniciar Sesión</button>
+          <button onclick="window.location.href='registro.html'">Registrar Usuario</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  
+  
+
+  <!-- Hero: imagen izquierda, texto derecha -->
+ <section class="hero">
+  <div class="hero-texto">
+    <h2>Bienvenido a Tienda Campeones</h2>
+    <p>En Tienda Campeones encontrarás todo lo que necesitas para tus deportes favoritos, desde zapatillas hasta balones oficiales. Calidad y precio en un solo lugar.</p>
+    
+    <div class="hero-buttons">
+      <button onclick="window.location.href='productos.html'">Ver Productos</button>
+    </div>
+  </div>
+
+  <div class="hero-img">
+    <img src="img/img_hero.gif"  alt="Imagen tienda">
+  </div>
+</section>
+
+
+
+  <!-- Sección de productos destacados -->
+  <section class="productos">
+    <h3>Productos Destacados</h3>
+    <div class="lista-productos">
+      <div class="producto">
+        <img src="img/zapatillas.jpg"  alt="Zapatillas deportivas">
+        <h4>Zapatillas Deportivas</h4>
+        <p>$45.000</p>
+      </div>
+      <div class="producto">
+        <img src="img/camiseta.jpg"  alt="Camiseta deportiva">
+        <h4>Camiseta Oficial</h4>
+        <p>$25.000</p>
+      </div>
+      <div class="producto">
+        <img src="img/balon.jpg"  alt="Balón de fútbol">
+        <h4>Balón de Fútbol</h4>
+        <p>$15.000</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Tienda Campeones - Todos los derechos reservados</p>
+    <div class="suscripcion">
+      <label for="emailSuscripcion">📧 Suscríbete con tu Gmail:</label>
+      <input type="email" id="emailSuscripcion" placeholder="ejemplo@gmail.com" required>
+      <button onclick="suscribirse()">Suscribirse</button>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
