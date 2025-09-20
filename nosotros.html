@@ -10,19 +10,58 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz@0,9..40;1,9..40&display=swap" rel="stylesheet">
 </head>
 <body>
+
+
+    <!-- Barra de navegación -->
+  <header>
+    <nav>
+      <div class="logo">🏆 Tienda Campeones</div>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="carrito">
+          <a href="carrito.html">🛒 Carrito</a>
+        </div>
+        <div class="auth-buttons">
+          <button onclick="window.location.href='login.html'">Iniciar Sesión</button>
+          <button onclick="window.location.href='registro.html'">Registrar Usuario</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+
+
   <section class="nosotros-container">
     <h2>Sobre Nosotros</h2>
     <p>
-      En <strong>Tienda Campeones</strong> somos apasionados por el deporte y nuestra misión es entregar productos de la mejor calidad a precios accesibles. 
-      Trabajamos día a día para ofrecer artículos deportivos que te acompañen en cada entrenamiento, competencia y momento de diversión.
+      En <strong>Tienda Campeones</strong> somos apasionados por la U de Chile y nuestra misión es entregar productos oficiales y accesorios de la mejor calidad a precios accesibles. 
+      Trabajamos día a día para ofrecer todo lo que necesitas para alentar al Romántico Viajero, vivir cada partido y demostrar con orgullo tu amor por la camiseta azul.
     </p>
 
     <h3>Equipo de Desarrollo</h3>
     <ul class="equipo">
       <li>👩‍💻 Francisca – Desarrollo Frontend</li>
-      <li>👨‍💻 Sebastián – Backend y base de datos</li>
-      <li>👩‍💻 Natalia – Diseño UX/UI</li>
+      <li>👩‍💻 Génesis – Diseño UX/UI</li>
     </ul>
   </section>
 </body>
+
+
+    <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Tienda Campeones - Todos los derechos reservados</p>
+    <div class="suscripcion">
+      <label for="emailSuscripcion">📧 Suscríbete con tu Gmail:</label>
+      <input type="email" id="emailSuscripcion" placeholder="ejemplo@gmail.com" required>
+      <button onclick="suscribirse()">Suscribirse</button>
+    </div>
+  </footer>
+
+
 </html>

@@ -10,14 +10,46 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz@0,9..40;1,9..40&display=swap" rel="stylesheet">
 </head>
 <body>
+     <!-- Barra de navegación -->
+  <header>
+    <nav>
+      <div class="logo">🏆 Tienda Campeones</div>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="carrito">
+          <a href="carrito.html">🛒 Carrito</a>
+        </div>
+        <div class="auth-buttons">
+          <button onclick="window.location.href='login.html'">Iniciar Sesión</button>
+          <button onclick="window.location.href='registro.html'">Registrar Usuario</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
   <section class="detalle-blog">
     <h2>Caso Curioso #1</h2>
     <img src="img/blog1.jpg" alt="Imagen caso curioso 1">
     <p>
-      Los deportistas chilenos están cada vez más interesados en productos que incorporen tecnología avanzada, 
-      desde zapatillas con sensores hasta relojes inteligentes especializados. 
-      Nuestra tienda ha sido un punto clave para la difusión de estas innovaciones en el mercado local.
+      Tres jugadores de la U (Leandro Fernández, Gonzalo Montes y Nicolás Ramírez) fueron sancionados por usar medias cortadas debajo de las medias oficiales, algo que este torneo está prohibido. Fue algo inédito y causó revuelo.
     </p>
+
+    
   </section>
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Tienda Campeones - Todos los derechos reservados</p>
+    <div class="suscripcion">
+      <label for="emailSuscripcion">📧 Suscríbete con tu Gmail:</label>
+      <input type="email" id="emailSuscripcion" placeholder="ejemplo@gmail.com" required>
+      <button onclick="suscribirse()">Suscribirse</button>
+    </div>
+  </footer>
 </body>
 </html>

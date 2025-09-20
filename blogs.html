@@ -10,18 +10,40 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz@0,9..40;1,9..40&display=swap" rel="stylesheet">
 </head>
 <body>
+     <!-- Barra de navegación -->
+  <header>
+    <nav>
+      <div class="logo">🏆 Tienda Campeones</div>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="carrito">
+          <a href="carrito.html">🛒 Carrito</a>
+        </div>
+        <div class="auth-buttons">
+          <button onclick="window.location.href='login.html'">Iniciar Sesión</button>
+          <button onclick="window.location.href='registro.html'">Registrar Usuario</button>
+        </div>
+      </div>
+    </nav>
+  </header>
   <section class="blogs-container">
     <h2>Noticias Importantes</h2>
 
     <!-- Caso curioso #1 -->
     <div class="blog-card">
       <div class="blog-img">
-        <img src="img/blog1.jpg" alt="Caso Curioso 1">
+        <img src="img/caso.jpg" alt="Caso Curioso 1">
       </div>
       <div class="blog-texto">
         <h3>Caso Curioso #1</h3>
         <p>
-          Descubre cómo los deportistas chilenos se están equipando con lo último en tecnología deportiva.
+          Tarjetas amarillas administrativas por medias cortadas.
         </p>
         <a href="blog1.html" class="btn-blog">Ver caso</a>
       </div>
@@ -30,17 +52,27 @@
     <!-- Caso curioso #2 -->
     <div class="blog-card">
       <div class="blog-img">
-        <img src="img/blog2.jpg" alt="Caso Curioso 2">
+        <img src="img/caso2.jpg" alt="Caso Curioso 2">
       </div>
       <div class="blog-texto">
         <h3>Caso Curioso #2</h3>
         <p>
-          El balón más vendido del año en nuestra tienda tiene una historia sorprendente que debes conocer.
+          La U se convirtió en el club campeón en convocatoria.
         </p>
         <a href="blog2.html" class="btn-blog">Ver caso</a>
       </div>
     </div>
   </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Tienda Campeones - Todos los derechos reservados</p>
+    <div class="suscripcion">
+      <label for="emailSuscripcion">📧 Suscríbete con tu Gmail:</label>
+      <input type="email" id="emailSuscripcion" placeholder="ejemplo@gmail.com" required>
+      <button onclick="suscribirse()">Suscribirse</button>
+    </div>
+  </footer>
 </body>
 </html>
 
