@@ -153,3 +153,43 @@
 
   <footer>
     <p>&copy; 2025 Tienda Campeones - Todos los derechos reservados</p>
+
+    <script>
+  // Cargar carrito desde localStorage
+  let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+  // Buscar todos los botones
+  const botones = document.querySelectorAll(".btn-carrito");
+
+  botones.forEach((btn, index) => {
+    btn.addEventListener("click", () => {
+      // Tomar datos del producto desde el HTML
+      const productoElemento = btn.closest(".producto");
+      const nombre = productoElemento.querySelector("h4").textContent;
+      const precio = parseInt(productoElemento.querySelector("p").textContent.replace("$", "").replace(".", "").trim());
+      const imagen = productoElemento.querySelector("img").src;
+
+      // Crear objeto producto
+      const nuevoProducto = { 
+        id: index + 1,   // ⚠️ mejor usa un id real de BD si tienes
+        nombre, 
+        precio, 
+        imagen, 
+        cantidad: 1 
+      };
+
+      // Revisar si ya existe en el carrito
+      const existente = carrito.find(p => p.id === nuevoProducto.id);
+      if (existente) {
+        existente.cantidad++;
+      } else {
+        carrito.push(nuevoProducto);
+      }
+
+      // Guardar en localStorage
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+      alert(`${nombre} agregado al carrito ✅`);
+    });
+  });
+</script>
+

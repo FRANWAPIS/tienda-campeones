@@ -1,8 +1,18 @@
 // Productos de ejemplo
 const productos = [
-  { id: 1, nombre: "Producto #1", precio: 8000, imagen: "img/prod1.png" },
-  { id: 2, nombre: "Producto #2", precio: 6000, imagen: "img/prod2.png" },
-  { id: 3, nombre: "Producto #3", precio: 10000, imagen: "img/prod3.png" }
+  { id: 1, nombre: "Producto #1", precio: 45000, imagen: "img/zapatillas.jpg" },
+  { id: 2, nombre: "Producto #2", precio: 65000, imagen: "img/camiseta.jpg" },
+  { id: 3, nombre: "Producto #3", precio: 15000, imagen: "img/balon.jpg" },
+  { id: 4, nombre: "Producto #4", precio: 20000, imagen: "img/short.jpg" },
+  { id: 5, nombre: "Producto #5", precio: 30000, imagen: "img/guantes.jpg" },
+  { id: 6, nombre: "Producto #6", precio: 18000, imagen: "img/polera.jpg" },
+  { id: 7, nombre: "Producto #7", precio: 50000, imagen: "img/botines.jpg" },
+  { id: 8, nombre: "Producto #8", precio: 22000, imagen: "img/mochila.jpg" },
+  { id: 9, nombre: "Producto #9", precio: 12000, imagen: "img/rodilleras.jpg" },
+  { id: 10, nombre: "Producto #10", precio: 35000, imagen: "img/chaqueta.jpg" },
+  { id: 11, nombre: "Producto #11", precio: 7000, imagen: "img/calcetas.jpg" },
+  { id: 12, nombre: "Producto #12", precio: 20000, imagen: "img/basket.jpg" }
+
 ];
 
 // Carrito (cargado desde localStorage)
